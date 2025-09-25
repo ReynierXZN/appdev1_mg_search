@@ -1,0 +1,51 @@
+<!-- Wrapper keeps everything together -->
+<div class="app-wrapper">
+
+  <!-- Toggle button stays fixed in top-right -->
+  <div class="theme-toggle">
+    <button (click)="toggleTheme()" class="btn btn-sm">🌙 Catppuccin</button>
+  </div>
+
+  <!-- Main search container -->
+  <div class="container my-4">
+    <!-- Search input -->
+    <input
+      type="text"
+      class="form-control mb-3"
+      [(ngModel)]="searchTerm"
+      placeholder="Search..."
+    />
+
+    <!-- Heading -->
+    <h5 class="mb-3">Search Results</h5>
+
+    <!-- Results -->
+    <div *ngIf="filteredItems.length > 0; else noResults">
+      <div *ngFor="let item of filteredItems" class="result-box">
+        
+        <!-- Top row: favicon + domain + url -->
+        <div class="d-flex align-items-center mb-1">
+          <img [src]="item.favicon" alt="favicon" width="16" height="16" class="me-2" />
+          <div>
+            <div class="text-muted small">{{ item.domain }}</div>
+            <div class="text-success small">{{ item.url }}</div>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <a [href]="item.url" target="_blank" rel="noopener"
+          class="d-block text-decoration-none fs-6 fw-normal text-primary">
+          {{ item.title }}
+        </a>
+
+        <!-- Description -->
+        <p class="text-muted small mb-0">{{ item.description }}</p>
+      </div>
+    </div>
+
+    <!-- No results -->
+    <ng-template #noResults>
+      <div class="alert alert-warning text-center">No results found.</div>
+    </ng-template>
+  </div>
+</div>

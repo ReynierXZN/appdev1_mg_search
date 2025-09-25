@@ -1,1 +1,30 @@
 /* You can add global styles to this file, and also import other style files */
+/* Default (light) theme */
+body.default {
+    background-color: #ffffff;
+    color: #000000;
+  }
+  
+  /* Catppuccin Mocha theme */
+  body.catppuccin {
+    background-color: #1e1e2e; /* Catppuccin Mocha base */
+    color: #cdd6f4; /* text */
+  }
+  
+  body.catppuccin .container {
+    background-color: #313244;
+    border: 1px solid #45475a;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  
+  body.catppuccin a.fs-6 {
+    color: #89b4fa !important;
+  }
+  
+  body.catppuccin .text-success.small {
+    color: #a6e3a1 !important;
+  }
+  body.catppuccin p.text-muted {
+    color: #bac2de !important; /* pastel white/gray */
+  }
